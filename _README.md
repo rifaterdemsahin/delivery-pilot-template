@@ -2,6 +2,17 @@
 
 > https://rifaterdemsahin.github.io/delivery-pilot-template/index.html
 
+## 🎯 Goal
+
+Delivery Pilot is the toolkit you use to:
+
+- 🏗️ **Build** projects: define what the project should do, then build it.
+- 🩹 **Fix** them: errors are logged, fixed and turned into lessons.
+- 🔄 **Change and adapt** when requirements change: update the stage that changed, and the work flows down to specs, code and tests.
+- 🧭 **Keep it simple** to understand and iterate on: every decision is written down in the stage it belongs to, so anyone (human or LLM) can pick up where the last person stopped.
+
+The template is the **workshop, not the product**. Your project's pages stay front and centre, and the Delivery Pilot tools stay behind the debug button (bottom-right).
+
 A template for **self-learning projects using AI agents**. This project provides a structured 7-stage framework with 7 dedicated agents that guide the journey from problem definition to validated deployment — with each agent owning its stage and communicating through a shared thinking log.
 
 ## Agentic Workflow
