@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>📝 Stage Notes — Delivery Pilot</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0f19; --card: rgba(255,255,255,0.03); --border: rgba(255,255,255,0.08);
+      --text: #e2e8f0; --muted: #94a3b8; --accent: #06b6d4;
+      --s1: #8b5cf6; --s2: #06b6d4; --s3: #10b981; --s4: #f59e0b; --s5: #ef4444; --s6: #ec4899; --s7: #3b82f6;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--text); font-family: Inter, sans-serif; min-height: 100vh; }
+    a { color: var(--accent); text-decoration: none; }
+    header { display: flex; justify-content: space-between; align-items: center; padding: 1rem 2rem; border-bottom: 1px solid var(--border); }
+    h1 { font-family: Outfit, sans-serif; font-size: 1.4rem; }
+    main { max-width: 1100px; margin: 0 auto; padding: 1.5rem 2rem 4rem; display: grid; grid-template-columns: 380px 1fr; gap: 1.5rem; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem; }
+    .card h2 { font-family: Outfit, sans-serif; font-size: 1.05rem; margin-bottom: .75rem; }
+    label { display: block; font-size: .8rem; color: var(--muted); margin: .75rem 0 .3rem; }
+    select, input, textarea { width: 100%; background: rgba(255,255,255,0.05); border: 1px solid var(--border); border-radius: 8px; color: var(--text); padding: .6rem .75rem; font: inherit; }
+    textarea { min-height: 140px; resize: vertical; }
+    select:focus, input:focus, textarea:focus { outline: none; border-color: var(--accent); }
+    button { background: rgba(255,255,255,0.06); border: 1px solid var(--border); color: var(--text); border-radius: 8px; padding: .5rem .8rem; cursor: pointer; font: inherit; font-size: .85rem; }
+    button:hover { border-color: var(--accent); }
+    button.primary { background: linear-gradient(135deg, #8b5cf6, #06b6d4); border: none; font-weight: 600; width: 100%; margin-top: 1rem; padding: .7rem; }
+    .hint { font-size: .75rem; color: var(--muted); margin-top: .4rem; }
+    .status { font-size: .8rem; padding: .3rem .7rem; border-radius: 999px; border: 1px solid var(--border); color: var(--muted); }
+    .status.azure { color: #10b981; border-color: rgba(16,185,129,.4); }
+    .status.local { color: #f59e0b; border-color: rgba(245,158,11,.4); }
+    .toolbar { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; align-items: center; }
+    .chip { font-size: .8rem; padding: .3rem .65rem; border-radius: 999px; cursor: pointer; border: 1px solid var(--border); background: transparent; }
+    .chip.active { background: rgba(6,182,212,.12); border-color: var(--accent); }
+    .chip .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: .35rem; }
+    .note { border: 1px solid var(--border); border-left: 4px solid var(--c, var(--accent)); border-radius: 8px; padding: .8rem 1rem; margin-bottom: .6rem; background: rgba(255,255,255,0.02); }
+    .note.applied { opacity: .55; }
+    .note-head { display: flex; justify-content: space-between; gap: .5rem; font-size: .78rem; color: var(--muted); margin-bottom: .35rem; }
+    .note-text { white-space: pre-wrap; line-height: 1.5; font-size: .92rem; }
+    .note-actions { display: flex; gap: .4rem; margin-top: .6rem; }
+    .note-actions button { padding: .25rem .6rem; font-size: .75rem; }
+    .empty { color: var(--muted); font-size: .9rem; padding: 2rem 0; text-align: center; }
+    #toast { position: fixed; bottom: 1.5rem; left: 50%; transform: translateX(-50%); background: #111827; border: 1px solid var(--border); padding: .6rem 1rem; border-radius: 8px; font-size: .85rem; display: none; }
+    @media (max-width: 860px) { main { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>📝 Stage Notes</h1>
+    <div style="display:flex; gap:1rem; align-items:center;">
+      <span class="status" id="storageStatus">Connecting…</span>
+      <a href="../../index.html">← Back to project</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>✍️ New note</h2>
+      <p class="hint" style="margin:0">Leave feedback against a stage. Notes are saved to this project's Azure container and built in bulk by an agent later.</p>
+      <label for="stage">Stage</label>
+      <select id="stage"></select>
+      <label for="topic">Topic</label>
+      <input id="topic" list="topics" placeholder="e.g. Objectives">
+      <datalist id="topics"></datalist>
+      <label for="text">Note</label>
+      <textarea id="text" placeholder="e.g. Objective 2 changed: target 500 users by March, not 1000."></textarea>
+      <p class="hint">Ctrl/⌘ + Enter to save</p>
+      <button class="primary" id="saveBtn">💾 Save note</button>
+      <div class="toolbar" style="margin-top:1rem">
+        <button id="copyPromptBtn" title="Copy the prompt that tells an agent to build all open notes">🤖 Copy bulk-build prompt</button>
+        <button id="exportBtn">⬇️ Export JSON</button>
+        <button id="syncBtn" style="display:none">☁️ Push local notes to Azure</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="toolbar" id="stageFilters"></div>
+      <div class="toolbar">
+        <button class="chip active" data-status="open">Open</button>
+        <button class="chip" data-status="applied">Applied</button>
+        <button class="chip" data-status="all">All</button>
+        <span class="hint" id="count" style="margin:0 0 0 auto"></span>
+      </div>
+      <div id="notes"></div>
+    </section>
+  </main>
+  <div id="toast"></div>
+
+  <script>
+    // SPEC-030 — the API is served by 5_Symbols/toolbox/stage_notes.py (serve). Without it
+    // (e.g. GitHub Pages) notes are kept in this browser and can be pushed later.
+    const STAGES = {
+      "1_Real_Unknown": { label: "🎯 1. Real", color: "var(--s1)", topics: ["Objectives", "Key Results", "Tasks", "Risks", "Questions", "Costs"] },
+      "2_Environment": { label: "🌍 2. Environment", color: "var(--s2)", topics: ["Tools", "Infrastructure", "Dependencies", "Secrets / Key Vault", "Costs", "Architecture"] },
+      "3_Simulation": { label: "🎨 3. Simulation", color: "var(--s3)", topics: ["Designs", "Mockups", "User flows"] },
+      "4_Formula": { label: "📐 4. Formula", color: "var(--s4)", topics: ["Specs", "Decisions", "Plans"] },
+      "5_Symbols": { label: "💻 5. Symbols", color: "var(--s5)", topics: ["Code", "Naming", "Refactor"] },
+      "6_Semblance": { label: "🩹 6. Semblance", color: "var(--s6)", topics: ["Errors", "Fixes", "Lessons"] },
+      "7_Testing_Known": { label: "✅ 7. Testing", color: "var(--s7)", topics: ["Tests", "Validation"] }
+    };
+    const LOCAL_KEY = "dp_stage_notes_" + (location.pathname.split("/")[1] || "local");
+    let notes = [], serverMode = false, bulkPrompt = "", stageFilter = "all", statusFilter = "open";
+
+    const $ = id => document.getElementById(id);
+    const toast = msg => { const t = $("toast"); t.textContent = msg; t.style.display = "block"; clearTimeout(t._h); t._h = setTimeout(() => t.style.display = "none", 3000); };
+    const localNotes = () => JSON.parse(localStorage.getItem(LOCAL_KEY) || "[]");
+    const saveLocal = list => localStorage.setItem(LOCAL_KEY, JSON.stringify(list));
+
+    function setStatus(meta) {
+      const el = $("storageStatus");
+      if (!serverMode) { el.className = "status local"; el.textContent = "💾 Browser only (run stage_notes.py serve for Azure)"; return; }
+      el.className = "status " + meta.storage;
+      el.textContent = meta.storage === "azure" ? `☁️ Azure: ${meta.account}/${meta.container}` : "⚠️ Azure unreachable — saved in local cache";
+      el.title = meta.error || "";
+      $("syncBtn").style.display = localNotes().length ? "inline-block" : "none";
+    }
+
+    async function api(path, body) {
+      const res = await fetch(path, body ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : { cache: "no-store" });
+      const data = await res.json();
+      if (!data.ok) throw new Error(data.error || "request failed");
+      return data;
+    }
+
+    async function load() {
+      try {
+        const data = await api("/api/notes");
+        serverMode = true; notes = data.notes; bulkPrompt = data.prompt; setStatus(data);
+      } catch (e) {
+        serverMode = false; notes = localNotes(); setStatus({});
+      }
+      render();
+    }
+
+    function render() {
+      const filters = $("stageFilters");
+      filters.innerHTML = "";
+      [["all", "All stages", "var(--muted)"], ...Object.entries(STAGES).map(([k, v]) => [k, v.label, v.color])].forEach(([key, label, color]) => {
+        const b = document.createElement("button");
+        b.className = "chip" + (stageFilter === key ? " active" : "");
+        const openCount = notes.filter(n => n.status === "open" && (key === "all" || n.stage === key)).length;
+        b.innerHTML = `<span class="dot" style="background:${color}"></span>`;
+        b.append(`${label} (${openCount})`);
+        b.onclick = () => { stageFilter = key; render(); };
+        filters.appendChild(b);
+      });
+
+      const list = notes
+        .filter(n => stageFilter === "all" || n.stage === stageFilter)
+        .filter(n => statusFilter === "all" || n.status === statusFilter)
+        .sort((a, b) => b.created.localeCompare(a.created));
+      $("count").textContent = `${list.length} note(s)`;
+      const box = $("notes");
+      box.innerHTML = "";
+      if (!list.length) { box.innerHTML = '<div class="empty">No notes here yet.</div>'; return; }
+      list.forEach(n => {
+        const s = STAGES[n.stage] || { label: n.stage, color: "var(--accent)" };
+        const el = document.createElement("div");
+        el.className = "note" + (n.status === "applied" ? " applied" : "");
+        el.style.setProperty("--c", s.color);
+        const head = document.createElement("div");
+        head.className = "note-head";
+        const left = document.createElement("span");
+        left.textContent = `${s.label}${n.topic ? " · " + n.topic : ""} · ${n.id}`;
+        const right = document.createElement("span");
+        right.textContent = n.status === "applied" ? `✅ applied ${(n.applied_at || "").slice(0, 10)}${n.applied_commit ? " · " + n.applied_commit.slice(0, 7) : ""}` : new Date(n.created).toLocaleString();
+        head.append(left, right);
+        const text = document.createElement("div");
+        text.className = "note-text";
+        text.textContent = n.text;
+        const actions = document.createElement("div");
+        actions.className = "note-actions";
+        const toggle = document.createElement("button");
+        toggle.textContent = n.status === "open" ? "✅ Mark applied" : "↩️ Reopen";
+        toggle.onclick = () => update(n.id, n.status === "open" ? "applied" : "open");
+        const del = document.createElement("button");
+        del.textContent = "🗑️ Delete";
+        del.onclick = () => remove(n.id);
+        actions.append(toggle, del);
+        el.append(head, text, actions);
+        box.appendChild(el);
+      });
+    }
+
+    async function save() {
+      const note = { stage: $("stage").value, topic: $("topic").value.trim(), text: $("text").value.trim() };
+      if (!note.text) { toast("Write a note first"); return; }
+      if (serverMode) {
+        try { const d = await api("/api/notes", note); setStatus(d); toast(d.storage === "azure" ? "☁️ Saved to Azure" : "⚠️ Saved to local cache"); }
+        catch (e) { toast("Save failed: " + e.message); return; }
+      } else {
+        const list = localNotes();
+        list.push({ ...note, id: Math.random().toString(16).slice(2, 10), status: "open", created: new Date().toISOString() });
+        saveLocal(list); toast("💾 Saved in this browser");
+      }
+      $("text").value = "";
+      load();
+    }
+
+    async function update(id, status) {
+      if (serverMode) { try { await api("/api/notes/status", { id, status }); } catch (e) { toast(e.message); } }
+      else saveLocal(localNotes().map(n => n.id === id ? { ...n, status, applied_at: status === "applied" ? new Date().toISOString() : null } : n));
+      load();
+    }
+
+    async function remove(id) {
+      if (serverMode) { try { await api("/api/notes/delete", { id }); } catch (e) { toast(e.message); } }
+      else saveLocal(localNotes().filter(n => n.id !== id));
+      load();
+    }
+
+    async function pushLocal() {
+      const list = localNotes().filter(n => n.status === "open");
+      if (!list.length) return;
+      try {
+        await api("/api/notes", { notes: list.map(({ stage, topic, text }) => ({ stage, topic, text })) });
+        localStorage.removeItem(LOCAL_KEY);
+        toast(`☁️ Pushed ${list.length} note(s) to Azure`);
+        load();
+      } catch (e) { toast("Push failed: " + e.message); }
+    }
+
+    // Setup
+    Object.entries(STAGES).forEach(([k, v]) => $("stage").add(new Option(v.label, k)));
+    const fillTopics = () => { $("topics").innerHTML = ""; STAGES[$("stage").value].topics.forEach(t => $("topics").append(new Option(t))); };
+    $("stage").onchange = fillTopics; fillTopics();
+    const params = new URLSearchParams(location.search);
+    if (STAGES[params.get("stage")]) { $("stage").value = params.get("stage"); fillTopics(); }
+    $("saveBtn").onclick = save;
+    $("text").addEventListener("keydown", e => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) save(); });
+    $("syncBtn").onclick = pushLocal;
+    document.querySelectorAll("[data-status]").forEach(b => b.onclick = () => {
+      statusFilter = b.dataset.status;
+      document.querySelectorAll("[data-status]").forEach(x => x.classList.toggle("active", x === b));
+      render();
+    });
+    $("copyPromptBtn").onclick = () => {
+      const p = bulkPrompt || "Build the open stage notes in bulk: python3 5_Symbols/toolbox/stage_notes.py prompt";
+      navigator.clipboard.writeText(p).then(() => toast("🤖 Bulk-build prompt copied"));
+    };
+    $("exportBtn").onclick = () => {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([JSON.stringify({ notes }, null, 2)], { type: "application/json" }));
+      a.download = "stage_notes.json"; a.click();
+    };
+    load();
+  </script>
+</body>
+</html>

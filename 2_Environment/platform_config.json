@@ -16,7 +16,11 @@
     "api_base": "https://api.machines.dev/v1",
     "org": "personal",
     "apps": [],
-    "approved_running": ["secondbrain-neo4j", "pexabo-mongodb", "agent-platform-9a3f"]
+    "approved_running": [
+      "secondbrain-neo4j",
+      "pexabo-mongodb",
+      "agent-platform-9a3f"
+    ]
   },
   "github": {
     "api_base": "https://api.github.com",
@@ -30,5 +34,11 @@
         "5_Symbols/rules/agent_operating_rules.md"
       ]
     }
+  },
+  "stage_notes": {
+    "_comment": "SPEC-030 — project notes blob. Container defaults to dp-<repo-name>. auth_mode: 'login' needs Storage Blob Data Contributor on the account; 'key' lets the Azure CLI look up the account key at runtime (never stored).",
+    "account": "dpcflogpush",
+    "container": "",
+    "auth_mode": "key"
   }
 }
