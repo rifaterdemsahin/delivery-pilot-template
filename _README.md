@@ -13,6 +13,18 @@ Delivery Pilot is the toolkit you use to:
 
 The template is the **workshop, not the product**. Your project's pages stay front and centre, and the Delivery Pilot tools stay behind the debug button (bottom-right).
 
+### 🧭 The Delivery Pilot Button
+
+<img src="3_Simulation/deliverypilot_logo_256.webp" alt="Delivery Pilot logo" width="96" align="right">
+
+Every page shows the Delivery Pilot logo as a round button in the bottom-right corner. Click it to open the Delivery Pilot panel:
+
+- 📝 **Quick stage note:** pick a stage (Real objectives, Environment updates, …), type the note and save it to the project's Azure storage (see [Stage Notes](#-stage-notes--give-feedback-build-in-bulk)).
+- 🛫 **Delivery Pilot Framework:** the 7 stages and the simulation carousel.
+- 🗂️ **Pages:** every stage document and tool (specs, logs, knowledge graph, master review, all notes), with search.
+
+The button image is a compressed copy of [`3_Simulation/deliverypilot_logo.jpeg`](3_Simulation/deliverypilot_logo.jpeg): `deliverypilot_logo_96.webp` (5 KB) and `deliverypilot_logo_256.webp` (24 KB, for high-DPI screens).
+
 A template for **self-learning projects using AI agents**. This project provides a structured 7-stage framework with 7 dedicated agents that guide the journey from problem definition to validated deployment — with each agent owning its stage and communicating through a shared thinking log.
 
 ## Agentic Workflow
@@ -183,6 +195,8 @@ PRESERVE PROJECT PAGES (do this first, never skip):
   index.html, keep its content and only add the floating debug button + debug overlay (SPEC-029).
 - projectMenu in navigation_config.json lists only the project's pages, each with a leading emoji.
 - All Delivery Pilot material (7 stages, specs, logs, tools) lives behind the bottom-right debug button.
+- That button is the Delivery Pilot logo (copy 3_Simulation/deliverypilot_logo_96.webp + _256.webp); clicking it
+  shows the quick stage note, the framework panel and the page links (SPEC-031).
 - After the refactor, open every original page and confirm it still renders (smoke_test.py + Chrome).
 
 RULE-001 — After each change, formulate what you did as a spec in 4_Formula/specs.md. Log reasoning in 4_Formula/llm_thinking_log.md.
@@ -265,6 +279,7 @@ Stage Structure:
 - 5_Symbols/: Partition into project/ (application code) and deliverypilot/ (framework tools).
 - Navigation: Keep delivery pilot behind debug icon only; projectMenu for application pages.
 - index.html shows the project, not the framework (SPEC-029). Project pages live in 5_Symbols/project/.
+- Bottom-right button = Delivery Pilot logo (3_Simulation/deliverypilot_logo_96.webp); it opens the quick stage note + framework pages (SPEC-031).
 - Stage notes (SPEC-030): set "stage_notes" in 2_Environment/platform_config.json; feedback is added with
   stage_notes.py (or the 📝 Stage Notes page) and built in bulk via stage_notes.py pull / applied.
 

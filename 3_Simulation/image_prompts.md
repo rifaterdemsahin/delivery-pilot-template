@@ -38,3 +38,8 @@
    - `--ar 16:9` for desktop displays.
    - `--ar 9:16` for mobile mockups.
 3. **Consistency:** Use consistent keyword modifiers (e.g., `modern UI`, `dark mode`, `glassmorphism`, specific accent hex colors) across prompts to maintain unified aesthetics.
+
+## 2026-12-01 — Delivery Pilot Logo: Compressed Button Variants
+- **Source:** `deliverypilot_logo.jpeg` (2048×2048, 2.6 MB, uploaded; checkerboard is baked into the JPEG, not real transparency).
+- **Derived (no generation):** `deliverypilot_logo_96.webp` and `deliverypilot_logo_256.webp`: medallion cropped to its circle (x 177–1872, bottom 1896), alpha ellipse mask, WebP q82.
+- **Used by:** the bottom-right Delivery Pilot button on every page. Related: [[../4_Formula/specs.md|specified by]] (SPEC-031)

@@ -421,6 +421,16 @@
 - **Related Files:** `5_Symbols/toolbox/stage_notes.py`, `5_Symbols/deliverypilot/stage_notes.html`, `1_Real_Unknown/What/stage_notes_inbox.md`, `2_Environment/platform_config.json`, `_README.md`, [[2_Environment/_README.md|relates to]]
 - **Last Updated:** 2026-12-01
 
+### SPEC-031: Delivery Pilot Logo Button — Pages & Stage Notes Entry Point
+- **Status:** Active
+- **Description:** The bottom-right debug button on every page is the Delivery Pilot logo, which marks it as the single entry point to the framework. Clicking it opens the panel with a quick stage note at the top, then the framework panel and the searchable page links. Extends [[specs.md#SPEC-029|extends]] SPEC-029 and [[specs.md#SPEC-030|uses]] SPEC-030.
+- **Key Behaviors:**
+  - **Assets**: `3_Simulation/deliverypilot_logo_96.webp` (≈5 KB) and `_256.webp` (≈24 KB) are cropped to the circle from `3_Simulation/deliverypilot_logo.jpeg` (2.6 MB, its checkerboard is baked in, not transparent) with an alpha mask, served with `srcset` 1x/2x. Never reference the full JPEG from a page.
+  - **Pages**: `index.html`, `1_Real_Unknown/Why/knowledge_graph.html`, `3_Simulation/excalidraw_carousel.html`, `5_Symbols/deliverypilot/markdown_renderer.html`, `5_Symbols/deliverypilot/artifacts_carousel.html` use `<img>` in `#debugToggle` with paths relative to the page.
+  - **Panel (index.html)**: header with logo + "Delivery Pilot"; **Quick stage note** (stage select + text → `POST /api/notes`, falling back to localStorage key `dp_stage_notes_<repo|local>`, shared with `stage_notes.html`); collapsible framework panel; searchable page list.
+- **Related Files:** `index.html`, `3_Simulation/deliverypilot_logo.jpeg`, `3_Simulation/deliverypilot_logo_96.webp`, `3_Simulation/deliverypilot_logo_256.webp`, `5_Symbols/deliverypilot/stage_notes.html`, `_README.md`
+- **Last Updated:** 2026-12-01
+
 ---
 
 ## Spec Template

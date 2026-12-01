@@ -1558,3 +1558,10 @@ This log documents the thinking phase summaries and reasoning processes of the L
 ### 📤 Outcomes & Decisions
 - SPEC-030 added. API validated for fallback, 403 cross-origin, 400 bad stage; UI screenshot checked; 12/12 smoke tests.
 - Follow-up: Cloudflare Worker variant for notes from the deployed site; optionally reuse the server for master_review's missing save/load endpoint.
+
+---
+
+## 📅 2026-12-01 — Delivery Pilot Logo Button (TSK-059)
+- The uploaded JPEG has a fake (baked) checkerboard, so plain resizing would show grey squares. Cropped the circle from the bounds of the colourful/dark pixels and applied an alpha ellipse; WebP keeps the transparency at 5 KB.
+- Put the quick note at the top of the overlay so "click → take a note" needs no navigation; the page list stays below for "click → display the pages".
+- Related: [[specs.md|specifies]] SPEC-031.
