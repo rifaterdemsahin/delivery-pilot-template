@@ -13,6 +13,21 @@ Delivery Pilot is the toolkit you use to:
 
 The template is the **workshop, not the product**. Your project's pages stay front and centre, and the Delivery Pilot tools stay behind the debug button (bottom-right).
 
+### 🧱 Template vs Project: who does what
+
+| | 🧱 **Template** (this repo) | 🏗️ **Project** (made from it) |
+|---|---|---|
+| **Purpose** | Fixing and scaffolding | Starting and running the build |
+| **What it holds** | The 7-stage structure, specs, debug panel, skills, smoke tests | The product's own pages, data and decisions |
+| **Where it shows** | Only behind the Delivery Pilot button (bottom-right): stage notes, carousel, master review, specs, logs | The top menu and the pages people use |
+| **How it changes** | Updated in the background to support **spec-driven development** | Iterates on the product, and takes template updates when they land |
+
+- **Template pages are reachable only from the Delivery Pilot panel**, which has its own logo. The top menu belongs to the project; the scaffolding never competes with it.
+- **Improvements flow both ways.** When a project builds something every project needs (a shared top menu, a question-and-answer loop, a before-and-after page), it is ported back here; template updates are then pulled into each project.
+- **Errors and fixes are logged to `6_Semblance/`, environment values to `2_Environment/`**, so any project can be investigated, fixed and evolved from the debug panel.
+
+**Backport candidates from projects** (to review): a shared, logically grouped top menu with a highlighted current section; a Questions page with a copy-answers button and an unanswered-only filter; an Answers page that records each round and what changed; a Before & After page.
+
 ### 🧭 The Delivery Pilot Button
 
 <img src="3_Simulation/deliverypilot_logo_256.webp" alt="Delivery Pilot logo" width="96" align="right">
