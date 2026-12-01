@@ -309,3 +309,8 @@ Record every prompt given to AI agents below. Include the date, agent, and purpo
 
 
 
+
+## 2026-12-01 — Product-First Home Page, Framework Behind Debug Button (Real / Symbols / Formula / Test / Semblance Agents)
+- **Prompt:** "the deliverypilot template is used to build and fix the project in hand > make sure it is hidden in the right button debug button > update the template > commit push"
+- **Purpose:** Keep the product page about the project in hand; put the Delivery Pilot framework (build & fix toolkit) only behind the bottom-right debug button.
+- **Done:** Moved the 7-stage timeline and simulation carousel from the `index.html` body into a collapsible "Delivery Pilot Framework" panel in the debug overlay; hero/logo now show the project name with placeholder project cards; calendar logo aligned; added SPEC-029; fixed 2 pre-existing smoke failures (RULE-005 `skills/` → `.claude/skills/ask-human/`, `4_Formula/review_skill.md` added to debug menu); 12/12 smoke tests pass. Related: [[4_Formula/specs.md|implements]] SPEC-029, [[What/tasks.md|tracks]] TSK-057.

@@ -396,6 +396,17 @@
 - **Related Files:** `5_Symbols/toolbox/platform_api.py`, `2_Environment/platform_config.json`, `2_Environment/Where/platform_api.md`, `2_Environment/Where/fly_io.md`, `2_Environment/Where/setup_azure.md`, `.github/workflows/platform-drift.yml`, `.claude/skills/bootstrap-template/SKILL.md`
 - **Last Updated:** 2026-10-30
 
+### SPEC-029: Product-First Home Page — Framework Hidden Behind the Debug Button
+- **Status:** Active
+- **Description:** The Delivery Pilot framework is the toolkit used to build and fix the project in hand; it is not the product. The root `index.html` therefore shows only the consumer project, and every piece of framework material (7-stage timeline, simulation carousel, version badge, stage/agent links) lives inside the bottom-right debug button overlay. Extends [[specs.md#SPEC-021|extends]] SPEC-021 from the menu to the page body.
+- **Key Behaviors:**
+  - **Product view**: header logo + hero show the project name (`{{PROJECT_NAME}}` placeholder) and two placeholder project cards ("What This Project Does", "Get Started"); no stage, spec or framework content is visible by default.
+  - **Debug overlay**: a collapsible `<details id="frameworkPanel">` "Delivery Pilot Framework" section (collapsed by default) holds the 7-stage timeline and the Simulation & Wireframes carousel, above the searchable debug link list. The overlay scrolls as one panel.
+  - **Toggle**: the bottom-right button (`#debugToggle`) opens/closes the overlay; state persists via the `debug` cookie (unchanged).
+  - Consumer projects replace the hero/cards with their product UI and must not move framework content back into the page body.
+- **Related Files:** `index.html`, `5_Symbols/calendar_view.html`, `navigation_config.json`, [[navigation.md|specifies]], [[3_Simulation/menu_design.md|relates to]]
+- **Last Updated:** 2026-12-01
+
 ---
 
 ## Spec Template

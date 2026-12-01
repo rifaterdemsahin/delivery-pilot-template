@@ -121,3 +121,7 @@
 ## 📅 2026-10-15: Final Persona Consolidation — kilocode.md into agents.md
 - **What worked:** Consolidating `kilocode.md` directly into `agents.md` leaves `agents.md` as the single universal coordinator and consolidated persona guide for Claude, Gemini, GitHub Copilot, and Kilo Code.
 - **Root cleanliness:** With `claude.md`, `gemini.md`, `copilot.md`, and now `kilocode.md` consolidated, the repository root has zero redundant persona files and fully respects `RULE-005`.
+
+## 2026-12-01 — Retrospective: Framework vs. Product Surface (TSK-057)
+- Hiding framework links in the menu (SPEC-021) was not enough: page *content* leaked the framework too. Check the page body, not only navigation, when enforcing product/framework separation.
+- Merging a branch can break RULE-005; run the smoke test immediately after every merge.

@@ -305,6 +305,18 @@
       border-radius: 4px;
     }
 
+    /* Framework panel inside the debug overlay (SPEC-029) */
+    .debug-section { margin-bottom: 1.25rem; border: 1px solid var(--border-color); border-radius: 8px; padding: .75rem 1rem; background: rgba(255,255,255,0.02); }
+    .debug-section-title { cursor: pointer; font-weight: 600; color: var(--accent-violet); display: flex; align-items: center; gap: .5rem; }
+    .debug-menu-overlay { overflow-y: auto; }
+    .debug-links-list { overflow-y: visible; }
+    #frameworkPanel .timeline-steps { gap: .6rem; margin-bottom: 1rem; }
+    #frameworkPanel .debug-section { padding: .5rem; }
+    #frameworkPanel .card-title { font-size: 1rem; }
+    #frameworkPanel .carousel-container { height: 300px; }
+    #frameworkPanel .carousel-title { font-size: .95rem; }
+    #frameworkPanel .carousel-controls { position: static; margin-top: .75rem; }
+
     /* Floating Debug Toggle Button */
     .debug-toggle-btn {
       position: fixed;
@@ -536,8 +548,8 @@
   <header class="app-header">
     <div class="header-container">
       <a href="#" class="app-logo">
-        <i class="fa-solid fa-plane-departure"></i>
-        <span>Delivery Pilot</span>
+        <i class="fa-solid fa-cube"></i>
+        <span>Delivery Pilot Template</span>
       </a>
       
       <nav class="project-menu-nav" id="projectMenu">
@@ -561,26 +573,57 @@
     </div>
   </header>
 
-  <!-- Hero introduction Section -->
+  <!-- Hero: the project in hand (replace with your project's content — SPEC-029) -->
   <section class="hero-section">
     <div class="hero-badge">
-      <i class="fa-solid fa-code-fork"></i> Template Version 0.9
+      <i class="fa-solid fa-rocket"></i> Project
     </div>
-    <h1 class="hero-title">Self-Learning Projects Boilerplate</h1>
+    <h1 class="hero-title">Delivery Pilot Template</h1>
     <p class="hero-subtitle">
-      A structured 7-stage framework bridging the gap between problem discovery, environment preparation, logic formulation, and validated deployment.
+      Describe the project you are building here. This page belongs to the product — the Delivery Pilot framework that builds and fixes it lives behind the debug button (bottom-right).
     </p>
   </section>
 
-  <!-- Main Content Grid -->
+  <!-- Main Content Grid: project content only -->
   <main class="dashboard-grid">
-    
-    <!-- Left panel: Framework Timeline Info -->
     <section class="glass-card">
       <h2 class="card-title">
-        <i class="fa-solid fa-layer-group" style="color: var(--accent-violet)"></i>
-        <span>The 7-Stage Framework</span>
+        <i class="fa-solid fa-bullseye" style="color: var(--accent-violet)"></i>
+        <span>What This Project Does</span>
       </h2>
+      <p class="step-desc">Replace this card with the product's main view, features or status. Keep framework material (stages, specs, logs) out of the product page.</p>
+    </section>
+
+    <section class="glass-card">
+      <h2 class="card-title">
+        <i class="fa-solid fa-play" style="color: var(--accent-cyan)"></i>
+        <span>Get Started</span>
+      </h2>
+      <p class="step-desc">Project source lives in <code>5_Symbols/project/</code>. Add project pages to <code>projectMenu</code> in <code>navigation_config.json</code>.</p>
+    </section>
+  </main>
+
+  <!-- 2. Two-Menu Architecture: Menu 2 - Debug Toggle Button -->
+  <button class="debug-toggle-btn" id="debugToggle" title="Delivery Pilot — build &amp; fix tools (Debug Menu)">
+    <i class="fa-solid fa-bug"></i>
+  </button>
+
+  <!-- Two-Menu Architecture: Debug Side Overlay Menu (Hidden by Default) -->
+  <div class="debug-menu-overlay" id="debugMenuOverlay">
+    <div class="debug-menu-header">
+      <h2 class="debug-menu-title">
+        <i class="fa-solid fa-terminal"></i>
+        <span>Debug Menu</span>
+      </h2>
+      <button id="debugClose" style="background:none; border:none; color:white; cursor:pointer; font-size:1.1rem;">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <!-- Delivery Pilot Framework (build & fix toolkit) — hidden from the product view (SPEC-029) -->
+    <details class="debug-section" id="frameworkPanel">
+      <summary class="debug-section-title"><i class="fa-solid fa-plane-departure"></i> Delivery Pilot Framework <span class="hero-badge" style="margin:0 0 0 .5rem;padding:.1rem .5rem;font-size:.7rem">v0.9</span></summary>
+      <p class="step-desc" style="margin:.5rem 0 1rem">The 7-stage framework used to build and fix this project.</p>
       <ul class="timeline-steps">
         <li class="step-item">
           <span class="step-number">1</span>
@@ -632,10 +675,7 @@
           </div>
         </li>
       </ul>
-    </section>
-
-    <!-- Right panel: Simulation Carousel -->
-    <section class="glass-card">
+    <section class="debug-section">
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
         <h2 class="card-title" style="margin-bottom: 0;">
           <i class="fa-solid fa-palette" style="color: var(--accent-cyan)"></i>
@@ -682,24 +722,7 @@
         <span class="carousel-dot" onclick="setSlide(2)"></span>
       </div>
     </section>
-  </main>
-
-  <!-- 2. Two-Menu Architecture: Menu 2 - Debug Toggle Button -->
-  <button class="debug-toggle-btn" id="debugToggle" title="Toggle Developer Debug Menu">
-    <i class="fa-solid fa-bug"></i>
-  </button>
-
-  <!-- Two-Menu Architecture: Debug Side Overlay Menu (Hidden by Default) -->
-  <div class="debug-menu-overlay" id="debugMenuOverlay">
-    <div class="debug-menu-header">
-      <h2 class="debug-menu-title">
-        <i class="fa-solid fa-terminal"></i>
-        <span>Debug Menu</span>
-      </h2>
-      <button id="debugClose" style="background:none; border:none; color:white; cursor:pointer; font-size:1.1rem;">
-        <i class="fa-solid fa-xmark"></i>
-      </button>
-    </div>
+    </details>
 
     <!-- Search Box with Autocomplete -->
     <div class="search-wrapper">
@@ -783,6 +806,7 @@
         { label: "   ├─ 🤖 Agent Creation", url: "4_Formula/agent_creation.md" },
         { label: "   ├─ 🤖 Bot Spec (Template)", url: "4_Formula/bot_spec.md" },
         { label: "   ├─ 📊 TOGAF Gap Analysis", url: "4_Formula/togaf_gap_analysis.md" },
+        { label: "   ├─ 🔍 Review Skill (Audit Prompt)", url: "4_Formula/review_skill.md" },
         { label: "💻 5. Symbols", url: "5_Symbols/_README.md" },
         { label: "   ├─ 🚀 Project Code", url: "5_Symbols/project/_README.md" },
         { label: "   ├─ 🎛️ DeliveryPilot Tools", url: "5_Symbols/deliverypilot/_README.md" },

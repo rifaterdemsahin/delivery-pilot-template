@@ -1526,3 +1526,19 @@ This log documents the thinking phase summaries and reasoning processes of the L
 
 
 
+
+---
+
+## 📅 2026-12-01 — Product-First Home Page, Framework Behind Debug Button (TSK-057)
+
+### 📥 Input / Task
+- "the deliverypilot template is used to build and fix the project in hand > make sure it is hidden in the right button debug button > update the template > commit push"
+
+### 💭 Thinking & Reasoning Process
+- Menus already complied with SPEC-021 (`projectMenu` = Home + Calendar only), but the `index.html` body still advertised the framework (hero "Self-Learning Projects Boilerplate", 7-stage timeline, simulation carousel, "Delivery Pilot" logo). A consumer project would ship that to end users.
+- Decision: relocate, not delete — the framework content moves into the debug overlay as a collapsed `<details>` panel so the link list stays immediately usable.
+- Smoke test showed 2 pre-existing failures from the just-merged/pulled commits; fixed them since smoke tests gate deploy.
+
+### 📤 Outcomes & Decisions
+- SPEC-029 added; [[specs.md|specifies]] the product-first page rule.
+- 12/12 smoke tests pass; verified visually in headless Chrome (closed + open overlay).
