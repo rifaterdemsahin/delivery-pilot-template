@@ -70,6 +70,7 @@ MENU = [
     ("   ├─ 🤖 Agent Creation", "4_Formula/agent_creation.md"),
     ("   ├─ 🤖 Bot Spec (Template)", "4_Formula/bot_spec.md"),
     ("   ├─ 📊 TOGAF Gap Analysis", "4_Formula/togaf_gap_analysis.md"),
+    ("   ├─ 🔍 Review Skill (Audit Prompt)", "4_Formula/review_skill.md"),
     ("💻 5. Symbols", "5_Symbols/_README.md"),
     ("   ├─ 🚀 Project Code", "5_Symbols/project/_README.md"),
     ("   ├─ 🎛️ DeliveryPilot Tools", "5_Symbols/deliverypilot/_README.md"),
