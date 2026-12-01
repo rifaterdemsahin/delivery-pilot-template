@@ -125,3 +125,7 @@
 ## 2026-12-01 — Retrospective: Framework vs. Product Surface (TSK-057)
 - Hiding framework links in the menu (SPEC-021) was not enough: page *content* leaked the framework too. Check the page body, not only navigation, when enforcing product/framework separation.
 - Merging a branch can break RULE-005; run the smoke test immediately after every merge.
+
+## 2026-12-01 — Retrospective: Stage Notes (TSK-058)
+- Check the backend exists before reusing a UI pattern: master_review calls `/api/master-review/save`, which nothing in the repo serves.
+- Signed-in access to a storage account (it can list containers) does not mean data access (it can't read or write blobs). Check the data role, not just the sign-in.

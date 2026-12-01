@@ -1542,3 +1542,19 @@ This log documents the thinking phase summaries and reasoning processes of the L
 ### 📤 Outcomes & Decisions
 - SPEC-029 added; [[specs.md|specifies]] the product-first page rule.
 - 12/12 smoke tests pass; verified visually in headless Chrome (closed + open overlay).
+
+---
+
+## 📅 2026-12-01 — Project-Scoped Stage Notes in Azure (TSK-058)
+
+### 📥 Input / Task
+- Preserve project pages in the README Refactor prompt; add per-project note taking into Azure storage for stage feedback that agents build in bulk; add the template goal to the README.
+
+### 💭 Thinking & Reasoning Process
+- A static GitHub Pages page cannot hold storage credentials, and the existing master_review `/api/master-review/save` endpoint has no backend in the repo. Chose a localhost Python server (stdlib) that calls the Azure CLI: no secrets in repo/browser, nothing new to deploy or pay for, and the same API could later run as a Cloudflare Worker (RULE-003) for notes from the live site.
+- One JSON blob per project with ETag concurrency is enough at note volumes; no database needed (Environment storage strategy).
+- Verified: `--auth-mode login` lacks blob data roles on `dpcflogpush` (read and write refused), so config defaults to `auth_mode: key`. Key-mode was not executed in this session (blocked by the tool sandbox) — first real write needs a check by the owner.
+
+### 📤 Outcomes & Decisions
+- SPEC-030 added. API validated for fallback, 403 cross-origin, 400 bad stage; UI screenshot checked; 12/12 smoke tests.
+- Follow-up: Cloudflare Worker variant for notes from the deployed site; optionally reuse the server for master_review's missing save/load endpoint.

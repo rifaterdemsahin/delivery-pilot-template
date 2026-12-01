@@ -104,3 +104,8 @@ docker run -p 6333:6333 qdrant/qdrant
 - Backends deploy to Fly.io or Cloudflare Workers (`RULE-003`)
 - Local development servers run on ports above 30,000+ (`RULE[user_global]`)
 - Always open web resources and verification links in **Google Chrome** (`RULE[user_global]`)
+
+## 📝 Stage Notes Storage (SPEC-030)
+- Per-project blob `dpcflogpush/dp-<repo-name>/stage_notes.json`, set in `platform_config.json` → `stage_notes`.
+- Accessed via the Azure CLI from `5_Symbols/toolbox/stage_notes.py` (localhost only). `auth_mode: key` (CLI fetches the account key at runtime) or `login` (needs Storage Blob Data Contributor; not assigned today).
+- Related: [[../4_Formula/specs.md|specified by]]

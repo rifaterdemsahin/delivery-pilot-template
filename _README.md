@@ -144,6 +144,21 @@ This template includes a **reusable calendar view component** (`5_Symbols/calend
 
 > Example of a live Pages site: [https://rifaterdemsahin.github.io/proxmox/](https://rifaterdemsahin.github.io/proxmox/)
 
+## 📝 Stage Notes — Give Feedback, Build in Bulk
+
+Every project built from the template gets its own notes store in Azure (`dpcflogpush/dp-<repo-name>/stage_notes.json`, RULE-004). Leave a note against a stage, for example *"Real → Objectives: target 500 users by March"* or *"Environment → Infrastructure: move the DB to Fly.io"*. An agent later picks up all open notes and builds them in one pass.
+
+```bash
+python3 5_Symbols/toolbox/stage_notes.py serve        # open http://localhost:30300/5_Symbols/deliverypilot/stage_notes.html
+python3 5_Symbols/toolbox/stage_notes.py add 2_Environment "Add Redis cache" --topic Infrastructure
+python3 5_Symbols/toolbox/stage_notes.py pull         # open notes -> 1_Real_Unknown/What/stage_notes_inbox.md
+python3 5_Symbols/toolbox/stage_notes.py prompt       # bulk-build prompt to paste into an agent
+python3 5_Symbols/toolbox/stage_notes.py applied <id> --commit <sha>
+```
+
+- The page is also in the debug menu (📝 Stage Notes). On GitHub Pages there is no server, so notes stay in your browser. Run `serve` later and click **Push local notes to Azure**.
+- Azure is reached through your Azure CLI sign-in, so no key is stored in the repo or sent to the browser. Set `auth_mode` in `2_Environment/platform_config.json`: `key` (the CLI looks up the account key) or `login` (needs the *Storage Blob Data Contributor* role).
+
 ---
 
 ## Refactor
@@ -155,6 +170,20 @@ Refactor this existing project onto the delivery-pilot-template:
 https://github.com/rifaterdemsahin/delivery-pilot-template
 
 Read first: agents.md and 5_Symbols/rules/agent_operating_rules.md (RULE-001 through RULE-005).
+
+Purpose — Delivery Pilot is the workshop, not the product. Use it to define the
+project (1_Real_Unknown, 2_Environment), build it (3_Simulation → 4_Formula → 5_Symbols)
+and fix it when needed (7_Testing_Known → 6_Semblance). The project itself stays front and centre.
+
+PRESERVE PROJECT PAGES (do this first, never skip):
+- Inventory every existing user-facing page, route, asset and its URL before moving anything.
+- Move application code into 5_Symbols/project/ with git mv (keeps history). Never delete or rewrite product pages to fit the template.
+- Keep public URLs working: if a page moves, update links and leave a redirect stub at the old path.
+- The root index.html shows the PROJECT (its hero, features, status). If the project already has an
+  index.html, keep its content and only add the floating debug button + debug overlay (SPEC-029).
+- projectMenu in navigation_config.json lists only the project's pages, each with a leading emoji.
+- All Delivery Pilot material (7 stages, specs, logs, tools) lives behind the bottom-right debug button.
+- After the refactor, open every original page and confirm it still renders (smoke_test.py + Chrome).
 
 RULE-001 — After each change, formulate what you did as a spec in 4_Formula/specs.md. Log reasoning in 4_Formula/llm_thinking_log.md.
 RULE-002 — After every logical change, commit and push. Do not batch unrelated work. Never commit secrets.
@@ -190,6 +219,13 @@ Stage Architecture & Placement:
   - Delivery Pilot framework pages and 7-stage docs remain strictly behind the floating debug icon (debugMenu).
 
 Replace template placeholders. Map existing files into those folders. Fix broken links.
+
+Stage notes (SPEC-030) — feedback goes in, built in bulk:
+- Keep 5_Symbols/toolbox/stage_notes.py and 5_Symbols/deliverypilot/stage_notes.html.
+- Set "stage_notes" in 2_Environment/platform_config.json (account dpcflogpush; container dp-<repo-name>).
+- To build feedback: stage_notes.py pull → apply each note in its stage folder, upstream first
+  (Real objectives → Environment updates → Simulation → Formula → Symbols → Testing) → commit + push →
+  stage_notes.py applied <ids> --commit <sha>.
 
 Secrets: use this Key Vault and do NOT create a new one:
   /vaults/dp-kv-deliverypilot/secrets
@@ -228,6 +264,9 @@ Stage Structure:
 - 1_Real_Unknown/: Golden Circle Why/, How/, What/ subfolders with _README.md.
 - 5_Symbols/: Partition into project/ (application code) and deliverypilot/ (framework tools).
 - Navigation: Keep delivery pilot behind debug icon only; projectMenu for application pages.
+- index.html shows the project, not the framework (SPEC-029). Project pages live in 5_Symbols/project/.
+- Stage notes (SPEC-030): set "stage_notes" in 2_Environment/platform_config.json; feedback is added with
+  stage_notes.py (or the 📝 Stage Notes page) and built in bulk via stage_notes.py pull / applied.
 
 Replace placeholders. Create the 7-stage folders. Commit and push each step.
 

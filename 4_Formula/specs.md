@@ -407,6 +407,20 @@
 - **Related Files:** `index.html`, `5_Symbols/calendar_view.html`, `navigation_config.json`, [[navigation.md|specifies]], [[3_Simulation/menu_design.md|relates to]]
 - **Last Updated:** 2026-12-01
 
+### SPEC-030: Project-Scoped Stage Notes in Azure Storage (Feedback In, Bulk Build Out)
+- **Status:** Active
+- **Description:** Each project built from the template has a note store in its own Azure Blob container (RULE-004). The owner leaves short notes against a stage (Real objectives, Environment updates, …). An agent pulls the open notes and builds them in bulk, then marks them applied with the commit SHA. Complements [[specs.md#SPEC-017|relates to]] (file-level review) with stage-level change requests.
+- **Key Behaviors:**
+  - **Storage**: `<account>/<container>/stage_notes.json`; `account` and `auth_mode` come from `stage_notes` in [[2_Environment/platform_config.json|configured by]]; container defaults to `dp-<repo-name>`. Read-modify-write guarded by ETag (`--if-match` / `--if-none-match *`) with 3 retries.
+  - **No secrets in repo or browser**: Azure is reached through the Azure CLI. `auth_mode: key` makes the CLI look up the account key at runtime; `login` requires the Storage Blob Data Contributor role.
+  - **Fail-soft**: if Azure is unreachable, notes go to `~/.cache/delivery-pilot/<container>.json` and the UI shows a warning. On GitHub Pages (no server) notes stay in localStorage and can be pushed later with **Push local notes to Azure**.
+  - **API** (`stage_notes.py serve`, bound to 127.0.0.1): `GET /api/notes`, `POST /api/notes` (single or `{notes:[…]}` up to 200), `POST /api/notes/status`, `POST /api/notes/delete`. Cross-origin POSTs are refused (403), unknown stages 400, body capped at 64 KB.
+  - **Note model**: `{id, stage, topic, text, author, status: open|applied, created, applied_at, applied_commit}`.
+  - **Bulk build loop**: `pull` → `1_Real_Unknown/What/stage_notes_inbox.md` (open notes grouped by stage) → agent applies notes upstream-first and preserves project pages → commit + push → `applied <ids> --commit <sha>`. `prompt` prints the agent prompt.
+  - **UI**: `5_Symbols/deliverypilot/stage_notes.html` (stage + topic suggestions per stage, filters, mark applied, export, copy prompt), linked from the debug menu and the framework panel only (SPEC-029).
+- **Related Files:** `5_Symbols/toolbox/stage_notes.py`, `5_Symbols/deliverypilot/stage_notes.html`, `1_Real_Unknown/What/stage_notes_inbox.md`, `2_Environment/platform_config.json`, `_README.md`, [[2_Environment/_README.md|relates to]]
+- **Last Updated:** 2026-12-01
+
 ---
 
 ## Spec Template
