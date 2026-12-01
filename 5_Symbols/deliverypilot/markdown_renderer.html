@@ -338,6 +338,9 @@
       color: white;
       opacity: 0.9;
     }
+      /* Delivery Pilot logo as the debug button (SPEC-031) */
+    .debug-toggle-btn { padding: 0 !important; background: transparent !important; overflow: hidden; }
+    .debug-toggle-btn img { width: 100%; height: 100%; border-radius: 50%; display: block; pointer-events: none; }
   </style>
 </head>
 <body>
@@ -368,9 +371,7 @@
   </main>
 
   <!-- Floating Debug Menu -->
-  <button class="debug-toggle-btn" id="debugToggle">
-    <i class="fa-solid fa-bug"></i>
-  </button>
+  <button class="debug-toggle-btn" id="debugToggle" title="Delivery Pilot — pages &amp; stage notes" aria-label="Open Delivery Pilot"><img src="../../3_Simulation/deliverypilot_logo_96.webp" srcset="../../3_Simulation/deliverypilot_logo_96.webp 1x, ../../3_Simulation/deliverypilot_logo_256.webp 2x" alt="Delivery Pilot" width="56" height="56"></button>
 
   <div class="debug-menu-overlay" id="debugMenuOverlay">
     <div class="debug-menu-header">

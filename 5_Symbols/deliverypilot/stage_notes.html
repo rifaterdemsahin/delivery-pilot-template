@@ -99,7 +99,7 @@
       "6_Semblance": { label: "🩹 6. Semblance", color: "var(--s6)", topics: ["Errors", "Fixes", "Lessons"] },
       "7_Testing_Known": { label: "✅ 7. Testing", color: "var(--s7)", topics: ["Tests", "Validation"] }
     };
-    const LOCAL_KEY = "dp_stage_notes_" + (location.pathname.split("/")[1] || "local");
+    const LOCAL_KEY = "dp_stage_notes_" + (location.hostname.endsWith("github.io") ? location.pathname.split("/")[1] : "local");
     let notes = [], serverMode = false, bulkPrompt = "", stageFilter = "all", statusFilter = "open";
 
     const $ = id => document.getElementById(id);

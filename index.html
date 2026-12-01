@@ -540,6 +540,9 @@
         margin-top: 2rem;
       }
     }
+      /* Delivery Pilot logo as the debug button (SPEC-031) */
+    .debug-toggle-btn { padding: 0 !important; background: transparent !important; overflow: hidden; }
+    .debug-toggle-btn img { width: 100%; height: 100%; border-radius: 50%; display: block; pointer-events: none; }
   </style>
 </head>
 <body>
@@ -604,27 +607,44 @@
   </main>
 
   <!-- 2. Two-Menu Architecture: Menu 2 - Debug Toggle Button -->
-  <button class="debug-toggle-btn" id="debugToggle" title="Delivery Pilot — build &amp; fix tools (Debug Menu)">
-    <i class="fa-solid fa-bug"></i>
-  </button>
+  <button class="debug-toggle-btn" id="debugToggle" title="Delivery Pilot — pages &amp; stage notes" aria-label="Open Delivery Pilot"><img src="3_Simulation/deliverypilot_logo_96.webp" srcset="3_Simulation/deliverypilot_logo_96.webp 1x, 3_Simulation/deliverypilot_logo_256.webp 2x" alt="Delivery Pilot" width="56" height="56"></button>
 
   <!-- Two-Menu Architecture: Debug Side Overlay Menu (Hidden by Default) -->
   <div class="debug-menu-overlay" id="debugMenuOverlay">
     <div class="debug-menu-header">
       <h2 class="debug-menu-title">
-        <i class="fa-solid fa-terminal"></i>
-        <span>Debug Menu</span>
+        <img src="3_Simulation/deliverypilot_logo_96.webp" alt="" width="32" height="32" style="border-radius:50%">
+        <span>Delivery Pilot</span>
       </h2>
       <button id="debugClose" style="background:none; border:none; color:white; cursor:pointer; font-size:1.1rem;">
         <i class="fa-solid fa-xmark"></i>
       </button>
     </div>
 
+    <!-- Quick stage note (SPEC-030/031): saved to Azure via stage_notes.py serve, else kept in this browser -->
+    <div class="debug-section" id="quickNote">
+      <div class="debug-section-title" style="cursor:default">📝 Quick stage note</div>
+      <select id="qnStage" class="search-input" style="padding-left:.75rem;margin:.6rem 0 .5rem">
+        <option value="1_Real_Unknown">🎯 1. Real — objectives, tasks, risks</option>
+        <option value="2_Environment">🌍 2. Environment — tools, infrastructure</option>
+        <option value="3_Simulation">🎨 3. Simulation — designs</option>
+        <option value="4_Formula">📐 4. Formula — specs, decisions</option>
+        <option value="5_Symbols">💻 5. Symbols — code</option>
+        <option value="6_Semblance">🩹 6. Semblance — errors, lessons</option>
+        <option value="7_Testing_Known">✅ 7. Testing — validation</option>
+      </select>
+      <textarea id="qnText" class="search-input" rows="3" style="padding-left:.75rem;resize:vertical" placeholder="e.g. Objective 2 changed: target 500 users by March"></textarea>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:.5rem;gap:.5rem">
+        <button id="qnSave" class="debug-link" style="cursor:pointer;color:inherit;font:inherit;padding:.45rem .9rem">💾 Save note</button>
+        <a href="5_Symbols/deliverypilot/stage_notes.html" style="font-size:.85rem;color:var(--accent-cyan)">All notes →</a>
+      </div>
+      <div id="qnStatus" class="step-desc" style="margin-top:.4rem"></div>
+    </div>
+
     <!-- Delivery Pilot Framework (build & fix toolkit) — hidden from the product view (SPEC-029) -->
     <details class="debug-section" id="frameworkPanel">
       <summary class="debug-section-title"><i class="fa-solid fa-plane-departure"></i> Delivery Pilot Framework <span class="hero-badge" style="margin:0 0 0 .5rem;padding:.1rem .5rem;font-size:.7rem">v0.9</span></summary>
       <p class="step-desc" style="margin:.5rem 0 1rem">The 7-stage framework used to build and fix this project.</p>
-      <a href="5_Symbols/deliverypilot/stage_notes.html" class="debug-link" style="margin-bottom:1rem"><span>📝 Leave a stage note (Azure)</span><i class="fa-solid fa-chevron-right debug-link-icon"></i></a>
       <ul class="timeline-steps">
         <li class="step-item">
           <span class="step-number">1</span>
@@ -1006,6 +1026,27 @@
       let nextIndex = (activeSlideIndex + 1) % slides.length;
       setSlide(nextIndex);
     }, 5000);
+    // 📝 Quick stage note (SPEC-031) — same API/local key as 5_Symbols/deliverypilot/stage_notes.html
+    (function () {
+      const KEY = "dp_stage_notes_" + (location.hostname.endsWith("github.io") ? location.pathname.split("/")[1] : "local");
+      const status = document.getElementById("qnStatus");
+      document.getElementById("qnSave").addEventListener("click", async () => {
+        const note = { stage: document.getElementById("qnStage").value, topic: "", text: document.getElementById("qnText").value.trim() };
+        if (!note.text) { status.textContent = "Write a note first."; return; }
+        try {
+          const res = await fetch("/api/notes", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(note) });
+          const data = await res.json();
+          if (!data.ok) throw new Error(data.error);
+          status.textContent = data.storage === "azure" ? "☁️ Saved to Azure." : "⚠️ Azure unreachable — saved to local cache.";
+        } catch (e) {
+          const list = JSON.parse(localStorage.getItem(KEY) || "[]");
+          list.push({ ...note, id: Math.random().toString(16).slice(2, 10), status: "open", created: new Date().toISOString() });
+          localStorage.setItem(KEY, JSON.stringify(list));
+          status.textContent = "💾 Saved in this browser (run stage_notes.py serve to push to Azure).";
+        }
+        document.getElementById("qnText").value = "";
+      });
+    })();
   </script>
 </body>
 </html>
